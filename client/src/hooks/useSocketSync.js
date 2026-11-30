@@ -13,7 +13,10 @@ export function useSocketSync() {
 
   useEffect(() => {
     const refetchAll = () => qc.invalidateQueries();
-    const refetchLists = () => qc.invalidateQueries({ queryKey: ["tickets"] });
+    const refetchLists = () => {
+      qc.invalidateQueries({ queryKey: ["tickets"] });
+      qc.invalidateQueries({ queryKey: ["admin", "stats"] });
+    };
 
     const onNotification = (n) => {
       qc.invalidateQueries({ queryKey: ["notifications"] });
