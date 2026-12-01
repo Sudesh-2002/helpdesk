@@ -1,6 +1,9 @@
 import { z } from "zod";
 import User from "../models/User.js";
 import { signToken, setAuthCookie, clearAuthCookie } from "../utils/token.js";
+import bcrypt from "bcryptjs";
+
+const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", 12);
 
 const registerSchema = z.object({
   name: z.string().min(2),
@@ -31,9 +34,12 @@ export async function login(req, res) {
   if (!parsed.success) return res.status(400).json({ message: "Invalid credentials" });
 
   const user = await User.findOne({ email: parsed.data.email }).select("+password");
-  if (!user || !(await user.comparePassword(parsed.data.password)))
+  if (!user) {
+    await bcrypt.compare(parsed.data.password, DUMMY_HASH); // same cost as a real check
     return res.status(401).json({ message: "Invalid credentials" });
-
+  }
+  if (!(await user.comparePassword(parsed.data.password)))
+    return res.status(401).json({ message: "Invalid credentials" });
   if (!user.active) return res.status(403).json({ message: "Account is disabled" });
 
   setAuthCookie(res, signToken(user));

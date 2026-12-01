@@ -13,6 +13,11 @@ export const getIO = () => io;
 export function initSocket(httpServer) {
   io = new Server(httpServer, {
     cors: { origin: process.env.CLIENT_URL, credentials: true },
+    maxHttpBufferSize: 1e5,
+    allowRequest: (req, cb) => {
+      const origin = req.headers.origin;
+      cb(null, !origin || origin === process.env.CLIENT_URL);
+    },
   });
 
   io.use(async (socket, next) => {
@@ -34,11 +39,14 @@ export function initSocket(httpServer) {
 
   io.on("connection", (socket) => {
     const user = socket.data.user;
+    let lastTyping = 0;
 
     socket.join(rooms.user(user._id));
     if (isStaff(user)) socket.join(rooms.staff);
 
     socket.on("ticket:join", async (ticketId, ack = () => {}) => {
+      const joined = [...socket.rooms].filter((r) => r.startsWith("ticket:")).length;
+      if (joined >= 40) return ack({ ok: false, error: "Too many open tickets" });
       try {
         if (!mongoose.isValidObjectId(ticketId))
           return ack({ ok: false, error: "Invalid ticket id" });
@@ -62,6 +70,9 @@ export function initSocket(httpServer) {
     });
 
     socket.on("typing", ({ ticketId, isTyping } = {}) => {
+      const now = Date.now();
+      if (isTyping && now - lastTyping < 500) return;
+      lastTyping = now;
       const room = rooms.ticket(ticketId);
       if (!socket.rooms.has(room)) return;
       socket.to(room).emit("typing", {
