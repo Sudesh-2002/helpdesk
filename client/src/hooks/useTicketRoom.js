@@ -6,6 +6,9 @@ export function useTicketRoom(ticketId, { onMessage, onTicket, onTyping } = {}) 
   handlers.current = { onMessage, onTicket, onTyping };
 
   useEffect(() => {
+    handlers.current = { onMessage, onTicket, onTyping };
+  });
+  useEffect(() => {
     if (!ticketId) return;
 
     const join = () =>

@@ -20,8 +20,8 @@ export function useSocketSync() {
 
     const onNotification = (n) => {
       qc.invalidateQueries({ queryKey: ["notifications"] });
-      if (n.type === "sla_breach") return; // the sla:breached event shows this alert
-      if (pathRef.current === `/tickets/${n.ticket}`) return; // already looking at it
+      if (n.type === "sla_breach") return;
+      if (pathRef.current === `/tickets/${n.ticket}`) return;
       addToast({ text: n.text, to: `/tickets/${n.ticket}` });
     };
 
@@ -44,4 +44,8 @@ export function useSocketSync() {
       socket.off("sla:breached", onBreach);
     };
   }, [qc, addToast]);
+
+  useEffect(() => {
+    pathRef.current = pathname;
+  }, [pathname]);
 }
