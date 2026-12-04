@@ -9,10 +9,14 @@ export function useSocketSync() {
   const addToast = useToast();
   const { pathname } = useLocation();
   const pathRef = useRef(pathname);
-  pathRef.current = pathname;
+
+  useEffect(() => {
+    pathRef.current = pathname;
+  }, [pathname]);
 
   useEffect(() => {
     const refetchAll = () => qc.invalidateQueries();
+
     const refetchLists = () => {
       qc.invalidateQueries({ queryKey: ["tickets"] });
       qc.invalidateQueries({ queryKey: ["admin", "stats"] });
@@ -44,8 +48,4 @@ export function useSocketSync() {
       socket.off("sla:breached", onBreach);
     };
   }, [qc, addToast]);
-
-  useEffect(() => {
-    pathRef.current = pathname;
-  }, [pathname]);
 }

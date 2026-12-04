@@ -3,11 +3,11 @@ import { socket } from "../lib/socket";
 
 export function useTicketRoom(ticketId, { onMessage, onTicket, onTyping } = {}) {
   const handlers = useRef({});
-  handlers.current = { onMessage, onTicket, onTyping };
 
   useEffect(() => {
     handlers.current = { onMessage, onTicket, onTyping };
   });
+
   useEffect(() => {
     if (!ticketId) return;
 
