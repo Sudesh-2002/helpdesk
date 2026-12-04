@@ -51,3 +51,4 @@ Accounts after seeding: `admin@helpdesk.local` / `Admin@12345`, `agent1@helpdesk
 - Ticket + first message aren't one transaction (standalone Mongo has no transactions)
 - Stats are computed on demand, not pre-aggregated
 - Not deployed: built to run locally
+
