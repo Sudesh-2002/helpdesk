@@ -40,21 +40,6 @@ Customers open tickets. Agents reply **live**. Admins track SLAs and team perfor
 
 ---
 
-## 🖼️ Screenshots
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/queue.png" alt="Agent queue" /><br /><sub><b>Agent queue</b>: filters, priorities, live SLA badges</sub></td>
-    <td width="50%"><img src="docs/thread.png" alt="Ticket thread" /><br /><sub><b>Live ticket thread</b>: replies, internal notes, typing</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/dashboard.png" alt="Admin dashboard" /><br /><sub><b>Admin dashboard</b>: KPIs, charts, agent table</sub></td>
-    <td width="50%"><img src="docs/notifications.png" alt="Notifications" /><br /><sub><b>Notifications</b>: bell, toasts, SLA breach alerts</sub></td>
-  </tr>
-</table>
-
----
-
 ## 🧰 Tech stack
 
 | Layer | Tools |
