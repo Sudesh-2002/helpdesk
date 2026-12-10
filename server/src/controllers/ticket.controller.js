@@ -79,7 +79,7 @@ export async function getTicket(req, res) {
   ]);
 
   const messageFilter = { ticket: ticket._id };
-  if (!isStaff(req.user)) messageFilter.isInternal = false; // hide internal notes from customers
+  if (!isStaff(req.user)) messageFilter.isInternal = false;
 
   const messages = await Message.find(messageFilter)
     .sort({ createdAt: 1 })
@@ -118,9 +118,9 @@ export async function addMessage(req, res) {
 
   if (staff && !isInternal) {
     if (!ticket.firstRespondedAt) set.firstRespondedAt = new Date();
-    if (ticket.status === "open") newStatus = "pending"; // ball is in the customer's court
+    if (ticket.status === "open") newStatus = "pending"; 
   } else if (!staff && ["pending", "resolved"].includes(ticket.status)) {
-    newStatus = "open"; // customer replied, so it needs attention again
+    newStatus = "open"; 
     if (ticket.status === "resolved") unset.resolvedAt = "";
   }
 
@@ -166,7 +166,6 @@ export async function assignTicket(req, res) {
   const { assigneeId } = req.body ?? {};
   let target = req.user;
 
-  // only admins can assign to someone else
   if (assigneeId) {
     if (req.user.role !== "admin")
       return res.status(403).json({ message: "Only admins can assign to another agent" });

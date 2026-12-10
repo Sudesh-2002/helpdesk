@@ -23,7 +23,6 @@ export async function register(req, res) {
   if (!parsed.success)
     return res.status(400).json({ message: "Validation failed", errors: parsed.error.issues });
 
-  // role is never taken from the request: public signups are always customers
   const user = await User.create(parsed.data);
   setAuthCookie(res, signToken(user));
   res.status(201).json({ user: publicUser(user) });
@@ -35,7 +34,7 @@ export async function login(req, res) {
 
   const user = await User.findOne({ email: parsed.data.email }).select("+password");
   if (!user) {
-    await bcrypt.compare(parsed.data.password, DUMMY_HASH); // same cost as a real check
+    await bcrypt.compare(parsed.data.password, DUMMY_HASH);
     return res.status(401).json({ message: "Invalid credentials" });
   }
   if (!(await user.comparePassword(parsed.data.password)))
