@@ -49,7 +49,7 @@ const outsider = await connect(outsiderCookie, "outsider");
 
 console.log("customer join:", await join(customer));
 console.log("agent join:   ", await join(agent));
-console.log("outsider join:", await join(outsider)); // expect ok: false
+console.log("outsider join:", await join(outsider));
 
 customer.emit("typing", { ticketId, isTyping: true });
 await sleep(200);

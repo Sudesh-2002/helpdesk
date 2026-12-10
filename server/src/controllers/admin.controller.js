@@ -39,7 +39,7 @@ export async function createStaff(req, res) {
   if (!parsed.success)
     return res.status(400).json({ message: "Validation failed", errors: parsed.error.issues });
 
-  const user = await User.create(parsed.data); // duplicate email, 409 via the error handler
+  const user = await User.create(parsed.data);
   res.status(201).json({ user: publicStaff(user) });
 }
 

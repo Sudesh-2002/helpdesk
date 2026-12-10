@@ -14,7 +14,7 @@ function getTransporter() {
           auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
         });
       }
-      const acc = await nodemailer.createTestAccount(); // dev only: Ethereal inbox
+      const acc = await nodemailer.createTestAccount();
       console.log("Mail: using Ethereal test inbox", acc.user);
       return nodemailer.createTransport({
         host: acc.smtp.host,
@@ -23,7 +23,7 @@ function getTransporter() {
         auth: { user: acc.user, pass: acc.pass },
       });
     })().catch((err) => {
-      transporterPromise = null; // allow a retry on the next send
+      transporterPromise = null;
       throw err;
     });
   }

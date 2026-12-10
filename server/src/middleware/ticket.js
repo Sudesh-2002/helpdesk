@@ -8,7 +8,6 @@ export async function loadTicket(req, res, next) {
 
   const ticket = await Ticket.findById(req.params.id);
 
-  // 404 (not 403) so customers can't probe for other people's ticket ids
   if (!ticket || !canViewTicket(req.user, ticket))
     return res.status(404).json({ message: "Ticket not found" });
 
