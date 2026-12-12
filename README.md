@@ -159,7 +159,7 @@ npm run dev                 # API + sockets on http://localhost:5000
 # 4. Frontend (new terminal)
 cd client
 npm install
-npm run dev                 # http://localhost:5173
+npm run dev                 
 ```
 
 Generate a secret quickly:
@@ -349,7 +349,7 @@ helpdesk/
 
 ## 👤 Author
 
-**Sudesh Hansika**: Full Stack & AI/ML Engineer
+**Sudesh Hansika**: Full Stack Developer
 
 [![GitHub](https://img.shields.io/badge/GitHub-Sudesh--2002-181717?logo=github&logoColor=white)](https://github.com/Sudesh-2002)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-sudesh--hansika-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/sudesh-hansika)
